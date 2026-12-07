@@ -37,12 +37,17 @@ open NeoMeter.app
 
 ```text
 NeoMeter/
-├── L10n.swift        # Localization helper
-├── main.swift        # Network counter sampling, menu bar rendering & LaunchAgent
-├── make_icon.swift   # CoreGraphics generator for NeoMeter.icns
-├── build.sh          # One-command build, icon generation, signing & install script
-├── README.md         # English documentation
-└── README_ZH.md      # Chinese documentation
+├── Sources/
+│   ├── L10n.swift          # Localization helper
+│   └── main.swift          # Network counter sampling, menu bar rendering & LaunchAgent
+├── Resources/
+│   ├── AppIcon.icns        # macOS app icon
+│   └── AppIcon.png         # High-resolution icon preview
+├── Tools/
+│   └── make_icon.swift     # CoreGraphics fallback icon generator
+├── build.sh                # One-command build, signing & install script
+├── README.md               # English documentation
+└── README_ZH.md            # Chinese documentation
 ```
 
 ## License

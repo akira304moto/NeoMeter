@@ -37,12 +37,17 @@ open NeoMeter.app
 
 ```text
 NeoMeter/
-├── L10n.swift        # 本地化辅助
-├── main.swift        # 网速采集、菜单栏模板图绘制、LaunchAgent 自启与主循环
-├── make_icon.swift   # CoreGraphics 绘制生成 NeoMeter.icns
-├── build.sh          # 一键编译、图标生成、签名与打包/安装脚本
-├── README.md         # English README
-└── README_ZH.md      # 中文说明文档
+├── Sources/
+│   ├── L10n.swift          # 本地化辅助
+│   └── main.swift          # 网速采集、菜单栏模板图绘制、LaunchAgent 自启与主循环
+├── Resources/
+│   ├── AppIcon.icns        # macOS 应用图标
+│   └── AppIcon.png         # 高清图标预览
+├── Tools/
+│   └── make_icon.swift     # CoreGraphics 图标回退生成脚本
+├── build.sh                # 一键编译、签名与打包/安装脚本
+├── README.md               # English README
+└── README_ZH.md            # 中文说明文档
 ```
 
 ## 开源协议

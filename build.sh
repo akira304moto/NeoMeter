@@ -11,21 +11,22 @@ for arg in "$@"; do
     esac
 done
 
-APP="NeoMeter.app"
+APP_NAME="NeoMeter.app"
+APP="build/$APP_NAME"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
-# 优先使用已准备好的 NeoMeter.icns，缺失时再用 make_icon.swift 生成
-if [ -f NeoMeter.icns ]; then
-    cp NeoMeter.icns "$APP/Contents/Resources/NeoMeter.icns"
+# 优先使用 Resources/AppIcon.icns，缺失时再用 Tools/make_icon.swift 生成
+if [ -f Resources/AppIcon.icns ]; then
+    cp Resources/AppIcon.icns "$APP/Contents/Resources/NeoMeter.icns"
 else
-    swiftc make_icon.swift -o /tmp/neometer_make_icon
+    swiftc Tools/make_icon.swift -o /tmp/neometer_make_icon
     (cd /tmp && /tmp/neometer_make_icon)
     mv /tmp/NeoMeter.icns "$APP/Contents/Resources/NeoMeter.icns"
 fi
 
 # 编译主程序
-swiftc -O L10n.swift main.swift -o "$APP/Contents/MacOS/NeoMeter"
+swiftc -O Sources/L10n.swift Sources/main.swift -o "$APP/Contents/MacOS/NeoMeter"
 
 cat > "$APP/Contents/Info.plist" <<'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -52,7 +53,7 @@ EOF
 
 # 清理扩展属性并在临时目录签名，避免 iCloud 同步目录导致 codesign detritus 报错
 STAGE_DIR=$(mktemp -d)
-STAGE="$STAGE_DIR/$APP"
+STAGE="$STAGE_DIR/$APP_NAME"
 cp -R "$APP" "$STAGE"
 xattr -cr "$STAGE"
 xattr -d com.apple.FinderInfo "$STAGE" 2>/dev/null || true
@@ -69,7 +70,7 @@ touch "$APP"
 echo "构建完成：$(pwd)/$APP"
 
 if [ "$INSTALL" -eq 1 ]; then
-    TARGET="/Applications/$APP"
+    TARGET="/Applications/$APP_NAME"
     echo "正在安装到 $TARGET ..."
     killall NeoMeter 2>/dev/null || true
     if [ -w "/Applications" ]; then

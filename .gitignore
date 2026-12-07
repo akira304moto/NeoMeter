@@ -1,6 +1,5 @@
 .DS_Store
+build/
 *.app/
-*.icns
 *.iconset/
-/main
 *_source.jpeg
