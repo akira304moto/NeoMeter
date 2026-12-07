@@ -15,10 +15,14 @@ APP="NeoMeter.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
-# 生成图标（在 /tmp 中运行 iconutil，避免 iCloud 同步目录导致 Invalid Iconset）
-swiftc make_icon.swift -o /tmp/neometer_make_icon
-(cd /tmp && /tmp/neometer_make_icon)
-mv /tmp/NeoMeter.icns "$APP/Contents/Resources/NeoMeter.icns"
+# 优先使用已准备好的 NeoMeter.icns，缺失时再用 make_icon.swift 生成
+if [ -f NeoMeter.icns ]; then
+    cp NeoMeter.icns "$APP/Contents/Resources/NeoMeter.icns"
+else
+    swiftc make_icon.swift -o /tmp/neometer_make_icon
+    (cd /tmp && /tmp/neometer_make_icon)
+    mv /tmp/NeoMeter.icns "$APP/Contents/Resources/NeoMeter.icns"
+fi
 
 # 编译主程序
 swiftc -O L10n.swift main.swift -o "$APP/Contents/MacOS/NeoMeter"
@@ -33,7 +37,8 @@ cat > "$APP/Contents/Info.plist" <<'EOF'
     <key>CFBundleExecutable</key><string>NeoMeter</string>
     <key>CFBundleIconFile</key><string>NeoMeter</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleVersion</key><string>1</string>
+    <key>CFBundleShortVersionString</key><string>1.0.1</string>
+    <key>CFBundleVersion</key><string>2</string>
     <key>CFBundleDevelopmentRegion</key><string>en</string>
     <key>CFBundleLocalizations</key>
     <array>

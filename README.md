@@ -1,54 +1,54 @@
 # NeoMeter
 
-[English](README_EN.md)
+English | [中文](README_ZH.md)
 
-一款极简、低能耗的 macOS 菜单栏实时网速监控工具。纯 Swift + Cocoa 原生实现，不显示 Dock 图标，零权限要求、无任何第三方依赖。
+A minimalist, ultra-low-power macOS menu bar network speed monitor. Built natively with pure Swift and Cocoa, it runs without a Dock icon, requires zero special permissions, and has no third-party dependencies.
 
-## 核心特性
+## Key Features
 
-- **仅统计物理网卡**：通过 `getifaddrs` 累加活动状态的物理网卡（`en*`）收发字节数，避免 VPN、隧道或虚拟网卡重复计数，并正确处理 32 位计数器回绕。
-- **紧凑防抖排版**：使用等宽数字字体在菜单栏绘制上下两行（上行 / 下行）右对齐模板图，自动适配深浅色模式；常见速率按 `999 KB/s` 固定宽度，仅在超宽数值时临时加宽，避免菜单栏图标左右跳动。
-- **智能单位换算**：最小单位 `KB/s`（四舍五入进位，不会出现 `1024 KB/s`）；`KB/s` 取整，`MB/s` 与 `GB/s` 在 100 以下保留一位小数。
-- **极低功耗**：1 秒刷新间隔并配合 `0.1s` Timer 容差以合并系统唤醒；每次刷新在 `autoreleasepool` 中及时释放临时对象；数值不变时跳过重绘。
-- **开机自启**：勾选「开机自启」会在 `~/Library/LaunchAgents/local.neometer.plist` 创建 LaunchAgent；每次启动自动校验路径，移动 `NeoMeter.app` 后会自动更新。
+- **Physical Interfaces Only**: Uses `getifaddrs` to aggregate bytes across active physical network interfaces (`en*`), preventing double-counting from VPNs, tunnels, or virtual adapters while safely handling 32-bit counter wraparound.
+- **Compact, Jitter-Free Layout**: Renders a crisp two-line (upload / download) right-aligned template image in the menu bar with monospaced digits that automatically adapts to Light and Dark Mode. Width is anchored to `999 KB/s` and expands temporarily only for wider values so adjacent menu bar icons never jump around.
+- **Smart Unit Formatting**: Uses `KB/s` as the floor unit with clean rounding (never displaying `1024 KB/s`); `KB/s` displays whole numbers while `MB/s` and `GB/s` keep one decimal place below 100.
+- **Minimal Energy Footprint**: Refreshes every 1 second with a `0.1s` timer tolerance for system wake coalescing, wraps each tick in an `autoreleasepool`, and skips redrawing whenever formatted values are unchanged.
+- **Launch at Login**: Toggling **Launch at Login** manages `~/Library/LaunchAgents/local.neometer.plist` and automatically repairs the executable path if `NeoMeter.app` is moved.
 
-## 系统要求
+## Requirements
 
-- **操作系统**：macOS
-- **编译环境**：仅需 Xcode Command Line Tools（`xcode-select --install`），无需安装完整 Xcode
-- **系统权限**：无需任何特殊权限
+- **Operating System**: macOS
+- **Build Tools**: Xcode Command Line Tools only (`xcode-select --install`); full Xcode is not required
+- **Permissions**: None required
 
-## 构建与运行
+## Build & Run
 
 ```bash
-./build.sh              # 编译、签名并在当前目录生成 NeoMeter.app
+./build.sh              # Compile, sign, and generate NeoMeter.app in the current directory
 open NeoMeter.app
 
-./build.sh --install    # 构建后覆盖安装到 /Applications/NeoMeter.app 并自动重启
+./build.sh --install    # Build, install to /Applications/NeoMeter.app, and relaunch
 ```
 
-`build.sh` 会自动执行：
+`build.sh` automatically:
 
-1. 运行 `make_icon.swift` 生成 `NeoMeter.icns` 应用图标。
-2. 使用 `swiftc -O` 编译源码并组装 `NeoMeter.app`（`LSUIElement = true`，无 Dock 图标）。
-3. 在临时目录清理扩展属性并完成本地签名（兼容 iCloud 同步目录）。
+1. Runs `make_icon.swift` to generate `NeoMeter.icns`.
+2. Compiles with `swiftc -O` and packages `NeoMeter.app` (`LSUIElement = true`, no Dock icon).
+3. Strips extended attributes in a temporary staging directory and signs the bundle cleanly (iCloud Drive compatible).
 
-## 项目结构
+## Project Structure
 
 ```text
 NeoMeter/
-├── L10n.swift        # 本地化辅助
-├── main.swift        # 网速采集、菜单栏模板图绘制、LaunchAgent 自启与主循环
-├── make_icon.swift   # CoreGraphics 绘制生成 NeoMeter.icns
-├── build.sh          # 一键编译、图标生成、签名与打包/安装脚本
-├── README.md         # 中文说明文档
-└── README_EN.md      # English README
+├── L10n.swift        # Localization helper
+├── main.swift        # Network counter sampling, menu bar rendering & LaunchAgent
+├── make_icon.swift   # CoreGraphics generator for NeoMeter.icns
+├── build.sh          # One-command build, icon generation, signing & install script
+├── README.md         # English documentation
+└── README_ZH.md      # Chinese documentation
 ```
 
-## 开源协议
+## License
 
-本项目采用 [GNU General Public License v3.0](LICENSE) 开源协议。
+This project is licensed under the [GNU General Public License v3.0](LICENSE).
 
-## 支持与赞助
+## Support
 
-如果这个项目对你有帮助，欢迎通过 [Buy Me a Coffee](https://buymeacoffee.com/akira304moto) 请作者喝杯咖啡。
+If you find this project helpful, feel free to support development on [Buy Me a Coffee](https://buymeacoffee.com/akira304moto).
