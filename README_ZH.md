@@ -1,4 +1,4 @@
-# NeoMeter
+# <img src="Resources/readme_icon.png" width="36" align="absmiddle" alt="NeoMeter"> NeoMeter
 
 [English](README.md) | 中文
 
