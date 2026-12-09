@@ -125,8 +125,14 @@ let chunks: [(String, CGFloat)] = [
 ]
 
 var body = Data()
+var pngCache: [Int: Data] = [:]
 for (tag, px) in chunks {
-    let png = drawIcon(pixels: px).representation(using: .png, properties: [:])!
+    let key = Int(px)
+    let png = pngCache[key] ?? {
+        let data = drawIcon(pixels: px).representation(using: .png, properties: [:])!
+        pngCache[key] = data
+        return data
+    }()
     body.append(contentsOf: tag.utf8)
     var chunkLen = UInt32(8 + png.count).bigEndian
     body.append(Data(bytes: &chunkLen, count: 4))
